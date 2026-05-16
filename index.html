@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StaySmart - Modern Hostel Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <header>
+        <div class="logo">Stay<span>Smart</span></div>
+        <nav>
+            <ul>
+                <li><a href="#hero">Home</a></li>
+                <li><a href="#dashboard" onclick="switchTab('rooms')">Dashboard</a></li>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero">
+        <div class="hero-content">
+            <h1>Hostel Living, <span>Reimagined.</span></h1>
+            <p>Streamline bookings, manage complaints, and track your dues with our all-in-one smart hostel management portal.</p>
+            <a href="#dashboard" class="btn">Explore Dashboard</a>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features">
+        <h2>Why Choose StaySmart?</h2>
+        <div class="feature-grid">
+            <div class="feature-card">
+                <h3>⚡ Real-Time Booking</h3>
+                <p>Pick your preferred room and bed instantly without any manual paperwork.</p>
+            </div>
+            <div class="feature-card">
+                <h3>🛠️ Quick Maintenance</h3>
+                <p>File complaints and track resolution status right from your student dashboard.</p>
+            </div>
+            <div class="feature-card">
+                <h3>💳 Automated Billing</h3>
+                <p>View your monthly rent, mess fees, and pending dues with transparency.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Dashboard Section -->
+    <section id="dashboard" class="dashboard">
+        <h2>System Management Modules</h2>
+        
+        <!-- Dashboard Tabs -->
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab('rooms')">Room Allotment</button>
+            <button class="tab-btn" onclick="switchTab('add-rooms')">🛠️ Add Rooms (Admin)</button>
+            <button class="tab-btn" onclick="switchTab('add-students')">👤 Add Student (Admin)</button>
+            <button class="tab-btn" onclick="switchTab('billing')">💳 Payment Portal</button>
+            <button class="tab-btn" onclick="switchTab('complaints')">Complaints</button>
+            <button class="tab-btn" onclick="switchTab('mess')">Mess Menu</button>
+            <button class="tab-btn" onclick="switchTab('visitors')">Visitor Pass</button>
+        </div>
+
+        <!-- Tab 1: Room Allotment Display -->
+        <div id="rooms" class="tab-content active">
+            <h3>Available Hostel Inventory</h3>
+            <p>Select an open room matrix configuration below to instantly reserve a bed space.</p>
+            <div class="room-grid" id="roomInventoryContainer">
+                <div class="room-card available" id="room-101">
+                    <h4>Room 101 (AC)</h4>
+                    <p>Type: <strong>Double Sharing</strong></p>
+                    <p>Status: <span class="status">Available</span></p>
+                    <button onclick="bookRoom('101')">Book Now</button>
+                </div>
+                <div class="room-card available" id="room-102">
+                    <h4>Room 102 (Non-AC)</h4>
+                    <p>Type: <strong>Four Sharing</strong></p>
+                    <p>Status: <span class="status">Available</span></p>
+                    <button onclick="bookRoom('102')">Book Now</button>
+                </div>
+                <div class="room-card occupied" id="room-103">
+                    <h4>Room 103 (Premium)</h4>
+                    <p>Type: 'Single Suite'</p>
+                    <p>Status: <span class="status">Occupied</span></p>
+                    <button disabled>Unavailable</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- NEW Tab 2: Add Rooms (Admin Control Panel) -->
+        <div id="add-rooms" class="tab-content">
+            <h3>🛠️ Add New Room Configuration</h3>
+            <p>Admin panel utility to scale operational capacity by provisioning structural allocations.</p>
+            <form id="roomCreationForm" onsubmit="createNewRoomAllocation(event)">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="newRoomNo">Room Number / ID</label>
+                        <input type="text" id="newRoomNo" required placeholder="e.g., 204">
+                    </div>
+                    <div class="form-group">
+                        <label for="newRoomType">Room Category</label>
+                        <select id="newRoomType">
+                            <option value="Single Suite (Premium)">Single Suite (Premium)</option>
+                            <option value="Double Sharing (AC)">Double Sharing (AC)</option>
+                            <option value="Four Sharing (Non-AC)">Four Sharing (Non-AC)</option>
+                        </select>
+                    </div>
+                </div>
+                <button type="submit" class="btn">Register Room & Initialize</button>
+            </form>
+        </div>
+
+        <!-- NEW Tab 3: Add Student Registration Module -->
+        <div id="add-students" class="tab-content">
+            <h3>👤 Student Admissions Registration</h3>
+            <p>Enlist incoming residents into the centralized storage directories to enable system-wide privilege access.</p>
+            <form id="studentRegistrationForm" onsubmit="registerNewStudentProfile(event)">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="regStudentName">Full Legal Name</label>
+                        <input type="text" id="regStudentName" required placeholder="Alex Mercer">
+                    </div>
+                    <div class="form-group">
+                        <label for="regStudentEmail">Institutional Email Address</label>
+                        <input type="email" id="regStudentEmail" required placeholder="alex@university.edu">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="regStudentPhone">Contact Mobile Number</label>
+                        <input type="tel" id="regStudentPhone" required placeholder="+1 (555) 019-2834">
+                    </div>
+                    <div class="form-group">
+                        <label for="regAssignRoom">Initial Room Assignment</label>
+                        <select id="regAssignRoom">
+                            <option value="101">Room 101 (AC)</option>
+                            <option value="102">Room 102 (Non-AC)</option>
+                            <option value="Unassigned">Leave Unassigned / Waitlist</option>
+                        </select>
+                    </div>
+                </div>
+                <button type="submit" class="btn">Complete Onboarding Admission</button>
+            </form>
+            <div class="registration-log-section">
+                <h4>Recently Registered Student Logs</h4>
+                <table class="billing-table" id="studentLogTable">
+                    <thead>
+                        <tr>
+                            <th>Student ID</th>
+                            <th>Name</th>
+                            <th>Email Address</th>
+                            <th>Room Assignment</th>
+                            <th>Account Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>#ST-8821</td>
+                            <td>Sarah Jenkins</td>
+                            <td>sarah.j@university.edu</td>
+                            <td>Room 103</td>
+                            <td><span class="badge paid">Active Resident</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- EXPANDED Tab 4: Fee & Payment Checkout Portal -->
+        <div id="billing" class="tab-content">
+            <h3>💳 Automated Payment & Invoicing Gateway</h3>
+            <p>Settle balance sheets instantly via secure sandbox payment protocol relays.</p>
+            
+            <div class="billing-split-layout">
+                <div class="billing-box">
+                    <h4>Outstanding Invoices</h4>
+                    <table class="billing-table">
+                        <thead>
+                            <tr>
+                                <th>Item Description</th>
+                                <th>Amount Due</th>
+                                <th>Due Date</th>
+                                <th>Status Flag</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Hostel Infrastructure Rent</td>
+                                <td class="charge-amount">$450.00</td>
+                                <td>May 10, 2026</td>
+                                <td><span class="badge paid">Settled</span></td>
+                            </tr>
+                            <tr id="messInvoiceRow">
+                                <td>Mess & Food Hall Operations</td>
+                                <td class="charge-amount" id="activeOwedAmount">$120.00</td>
+                                <td>May 25, 2026</td>
+                                <td><span class="badge pending" id="messStatus">Outstanding</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="checkout-form-container" id="checkoutWindow">
+                    <h4>Payment Information Gate</h4>
+                    <form id="paymentProcessorForm" onsubmit="executeTransactionSequence(event)">
+                        <div class="form-group">
+                            <label for="cardholder">Cardholder Name</label>
+                            <input type="text" id="cardholder" required placeholder="Alex Mercer">
+                        </div>
+                        <div class="form-group">
+                            <label for="cardNo">Debit/Credit Card Line</label>
+                            <input type="text" id="cardNo" required placeholder="4111 2222 3333 4444" maxlength="19">
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="cardExpiry">Expiration Date</label>
+                                <input type="text" id="cardExpiry" required placeholder="MM/YY" maxlength="5">
+                            </div>
+                            <div class="form-group">
+                                <label for="cardCvv">CVV Security Code</label>
+                                <input type="password" id="cardCvv" required placeholder="•••" maxlength="3">
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-pay-action" id="paySubmitBtn">Authorize Transfer ($120.00)</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab 5: Complaints -->
+        <div id="complaints" class="tab-content">
+            <h3>Raise a Maintenance Ticket</h3>
+            <form id="complaintForm" onsubmit="submitComplaint(event)">
+                <div class="form-group">
+                    <label for="studentName">Your Name</label>
+                    <input type="text" id="studentName" required placeholder="John Doe">
+                </div>
+                <div class="form-group">
+                    <label for="issueType">Issue Category</label>
+                    <select id="issueType">
+                        <option value="Plumbing">Plumbing</option>
+                        <option value="Electricity">Electricity / Wi-Fi</option>
+                        <option value="Housekeeping">Housekeeping</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="issueDetails">Details</label>
+                    <textarea id="issueDetails" rows="4" required placeholder="Describe your issue..."></textarea>
+                </div>
+                <button type="submit" class="btn">Submit Ticket</button>
+            </form>
+            <div class="complaint-list">
+                <h4>Recent Tickets</h4>
+                <ul id="ticketList">
+                    <li><span class="badge resolved">Resolved</span> Room 104 - Wi-Fi router rebooted</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Tab 6: Mess Menu -->
+        <div id="mess" class="tab-content">
+            <h3>Daily Smart Mess Menu</h3>
+            <div class="menu-container">
+                <div class="menu-card">
+                    <h4>Breakfast (7:30 AM - 9:30 AM)</h4>
+                    <p class="menu-items">Pancakes, Fresh Fruits, Scrambled Eggs, Coffee/Tea</p>
+                </div>
+                <div class="menu-card">
+                    <h4>Lunch (12:30 PM - 2:30 PM)</h4>
+                    <p class="menu-items">Grilled Chicken / Paneer Tikka, Brown Rice, Lentil Soup, Salad</p>
+                </div>
+                <div class="menu-card">
+                    <h4>Dinner (7:30 PM - 9:30 PM)</h4>
+                    <p class="menu-items">Baked Pasta, Garlic Bread, Roasted Veggies, Chocolate Pudding</p>
+                </div>
+            </div>
+            <div class="mess-actions">
+                <h4>Going Out for Dinner?</h4>
+                <button class="btn" id="skipMealBtn" onclick="toggleMealAttendance()">Skip Next Meal</button>
+                <p id="mealStatusText" class="meal-status">Status: <strong>Attending</strong></p>
+            </div>
+        </div>
+
+        <!-- Tab 7: Visitor Pass -->
+        <div id="visitors" class="tab-content">
+            <h3>Visitor Pass Generation</h3>
+            <form id="visitorForm" onsubmit="generateVisitorPass(event)">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="visitorName">Visitor's Full Name</label>
+                        <input type="text" id="visitorName" required placeholder="Jane Doe">
+                    </div>
+                    <div class="form-group">
+                        <label for="visitorRelation">Relationship</label>
+                        <input type="text" id="visitorRelation" required placeholder="Parent / Sibling">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="visitDate">Date of Visit</label>
+                        <input type="date" id="visitDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="visitTime">Arrival Time</label>
+                        <input type="time" id="visitTime" required>
+                    </div>
+                </div>
+                <button type="submit" class="btn">Generate Approved Pass</button>
+            </form>
+            <div class="visitor-log-section">
+                <h4>Active Visitor Passes</h4>
+                <div class="visitor-cards-grid" id="visitorLogContainer">
+                    <div class="visitor-pass-card">
+                        <h5>Pass #9841</h5>
+                        <p><strong>Guest:</strong> Mark Taylor</p>
+                        <p><strong>Relation:</strong> Father</p>
+                        <span class="badge paid">Approved</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <p>&copy; 2026 StaySmart Systems. Built for modern student living.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
